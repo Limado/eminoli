@@ -8,7 +8,11 @@ Hosting: **Cloudflare Workers** (Worker `eminoli`) con *Static Assets*, conectad
 | Rama          | Qué pasa en cada push                                                                 |
 |---------------|---------------------------------------------------------------------------------------|
 | `main`        | Build + `npx wrangler deploy` → **producción** (https://eminoli.site)                 |
-| otras ramas   | Build + `npx wrangler versions upload` → **versión de preview** (no toca producción)  |
+| otras ramas   | Build + `npx wrangler preview` → **Preview** con URL propia por rama (no toca producción) |
+
+Preview URL: `<rama>-eminoli.eminoli-dev.workers.dev` (ej. `development-eminoli.eminoli-dev.workers.dev`).
+Las Previews **no heredan** variables ni secretos de producción: para que el formulario funcione en una Preview
+hay que cargar también ahí `RESEND_API_KEY`.
 
 En cada build Cloudflare clona el repo, corre `npm run build` (webpack genera `dist/`) y despliega según `wrangler.toml`:
 
@@ -28,10 +32,11 @@ Flujo de trabajo: trabajar en `development` → revisar el preview → merge a `
 ## Configuración inicial (una sola vez)
 
 1. **DNS de `eminoli.site` → Cloudflare** (el dominio sigue registrado en Namecheap; solo cambia quién maneja el DNS):
-   1. Cloudflare → *Add a domain* → `eminoli.site` → plan Free. Cloudflare importa los registros actuales
-      (los que apuntan a GitHub Pages: 185.199.x.x / `limado.github.io`). Revisar que estén todos, incluidos MX si hay correo.
+   1. Cloudflare → *Add a domain* → `eminoli.site` → plan Free.
    2. Namecheap → Domain List → `eminoli.site` → *Nameservers*: **Custom DNS** con los 2 nameservers que da Cloudflare.
-   3. Esperar a que Cloudflare marque el dominio como *Active*. Mientras tanto el sitio sigue sirviéndose desde GitHub Pages.
+   3. Esperar a que Cloudflare marque el dominio como *Active*.
+   4. DNS → Records: borrar los registros importados que apunten a otro hosting (ej. `A` a `185.199.x.x`
+      o `CNAME` a `limado.github.io`). Conservar los MX si hay correo. El registro del sitio lo crea Cloudflare en el paso 7.
 2. **Resend**:
    1. Resend → Domains → *Add domain* → `eminoli.site`. Cargar en Cloudflare los registros DNS que pide
       (DKIM en `resend._domainkey` + MX/SPF en `send.eminoli.site`; no afectan el correo del dominio raíz).
@@ -43,13 +48,10 @@ Flujo de trabajo: trabajar en `development` → revisar el preview → merge a `
    - Project name: `eminoli` (debe coincidir con `name` en `wrangler.toml`)
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-   - Non-production branch deploy command: `npx wrangler versions upload`
+   - Non-production branch deploy command: `npx wrangler preview` (valor por defecto)
 5. **Rama de producción**: Worker → Settings → Build → Branch control → `main`.
 6. **Secreto**: Worker → Settings → Variables and Secrets → `RESEND_API_KEY` (tipo **Secret**) con la API key creada en el paso 2.
-7. **Dominio**:
-   1. GitHub → Settings → Pages → quitar el custom domain y desactivar Pages.
-   2. Worker → Settings → Domains & Routes → Add → Custom domain → `eminoli.site` (y `www.eminoli.site` si se quiere).
-      Si Cloudflare avisa que ya existen registros DNS para ese nombre (los que apuntaban a GitHub Pages), borrarlos primero.
+7. **Dominio**: Worker → Settings → Domains & Routes → Add → Custom domain → `eminoli.site` (y `www.eminoli.site` si se quiere).
 
 ## Desarrollo local
 
