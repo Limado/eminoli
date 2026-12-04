@@ -66,3 +66,7 @@ npm run build
 echo RESEND_API_KEY=re_xxx > .dev.vars
 npx wrangler dev         # wrangler = CLI de Cloudflare; npx lo descarga temporalmente
 ```
+
+## Imágenes
+
+El build no optimiza imágenes: las de `src/assets` ya están comprimidas (sin pérdida) y se copian tal cual a `dist/`. Antes de agregar una imagen nueva, comprimila (por ejemplo con https://squoosh.app).
