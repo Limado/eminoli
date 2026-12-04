@@ -26,8 +26,8 @@
     <meta property="og:title" content="Emiliano Noli | Tech Lead y Arquitectura de Software">
     <meta property="og:description"
         content="Tech Lead con 15 años de experiencia en arquitectura de software, liderazgo técnico y desarrollo full stack.">
-    <meta property="og:image" content="https://limado.github.io/eminoli/assets/img/profile-img.jpg">
-    <meta property="og:url" content="https://limado.github.io/eminoli/">
+    <meta property="og:image" content="https://eminoli.site/assets/img/profile-img.jpg">
+    <meta property="og:url" content="https://eminoli.site/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
 
@@ -35,10 +35,10 @@
     <meta name="twitter:title" content="Emiliano Noli | Tech Lead y Arquitectura de Software">
     <meta name="twitter:description"
         content="Tech Lead con 15 años de experiencia en arquitectura de software, liderazgo técnico y desarrollo full stack.">
-    <meta name="twitter:image" content="https://limado.github.io/eminoli/assets/img/profile-img.jpg">
+    <meta name="twitter:image" content="https://eminoli.site/assets/img/profile-img.jpg">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://limado.github.io/eminoli/">
+    <link rel="canonical" href="https://eminoli.site/">
 
     <!-- Favicon -->
     <!-- Favicon para la mayoría de los navegadores -->
@@ -60,7 +60,7 @@
   "@type": "Person",
   "name": "Emiliano Martín Noli Galcerán",
   "jobTitle": "Tech Lead",
-  "url": "https://limado.github.io/eminoli/",
+  "url": "https://eminoli.site/",
   "sameAs": [
     "https://www.linkedin.com/in/eminoli/",
     "https://github.com/limado",
@@ -398,6 +398,28 @@
                     <a href="https://www.linkedin.com/in/eminoli/" target="_blank" rel="noopener noreferrer"><i class="bx bxl-linkedin"></i><span tKey='[["html","contact_linkedin",2]]'>Ver LinkedIn</span></a>
                     <a href="https://github.com/Limado" target="_blank" rel="noopener noreferrer"><i class="bx bxl-github"></i><span tKey='[["html","contact_github",2]]'>Ver GitHub</span></a>
                 </div>
+                <form id="contactForm" class="contact-form" action="/api/contact" method="post" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <input type="text" name="name" class="form-control" required maxlength="100" placeholder="Tu nombre" tKey='[["placeholder","form_name",0.5]]'>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <input type="email" name="email" class="form-control" required maxlength="200" placeholder="Tu email" tKey='[["placeholder","form_email",0.5]]'>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" class="form-control" maxlength="150" placeholder="Asunto" tKey='[["placeholder","form_subject",0.5]]'>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" class="form-control" rows="5" required maxlength="5000" placeholder="Mensaje" tKey='[["placeholder","form_message",0.5]]'></textarea>
+                    </div>
+                    <!-- Honeypot anti-spam -->
+                    <input type="text" name="website" class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="contact-form-status" role="status" aria-live="polite"></div>
+                    <div class="text-center">
+                        <button type="submit" tKey='[["html","form_send",1]]'>Enviar mensaje</button>
+                    </div>
+                </form>
             </div>
         </section>
         <!--  <div class="col-lg-4 col-md-6 portfolio-item filter-web">

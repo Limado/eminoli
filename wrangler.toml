@@ -1,0 +1,22 @@
+# Configuración del Worker "eminoli" (Cloudflare Workers + Static Assets).
+# Cloudflare lee este archivo en cada deploy: lo que está acá manda sobre el dashboard.
+name = "eminoli"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+# Archivos estáticos generados por webpack (npm run build).
+# Se sirven directo; solo lo que no existe en dist/ ejecuta worker/index.js.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[vars]
+# Destinatario de los mensajes del formulario de contacto
+CONTACT_TO_EMAIL = "eminoli.dev@gmail.com"
+# Remitente: dominio verificado en Resend
+CONTACT_FROM_EMAIL = "Web eminoli <contacto@eminoli.site>"
+
+# RESEND_API_KEY es un secreto: NO va acá.
+#   Producción: Dashboard > Workers & Pages > eminoli > Settings > Variables and Secrets (tipo Secret)
+#   Local:      archivo .dev.vars (ignorado por git) con RESEND_API_KEY=re_xxx
