@@ -1298,6 +1298,209 @@ section {
     }
 }
 
+/* Detalle enriquecido: pies de captura, stack, bloques */
+.portfolio-details .pd-slide {
+    margin: 0;
+}
+
+.portfolio-details .pd-slide img {
+    width: 100%;
+    aspect-ratio: 1900 / 880;
+    object-fit: contain;
+    object-position: top center;
+    background: #fff;
+    border: 1px solid #e5e9ef;
+    border-radius: 6px;
+}
+
+.portfolio-details .pd-slide figcaption {
+    font-size: 14px;
+    color: #6c757d;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.portfolio-details .pd-stack {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 15px 0;
+}
+
+.portfolio-details .portfolio-info .pd-stack li+li {
+    margin-top: 0;
+}
+
+.portfolio-details .pd-stack li {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0563bb;
+    background: #eaf2fb;
+    border-radius: 4px;
+    padding: 3px 9px;
+}
+
+.portfolio-details .pd-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #0563bb;
+    color: #fff;
+    border-radius: 4px;
+    padding: 8px 18px;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.portfolio-details .pd-button:hover {
+    background: #0678e3;
+    color: #fff;
+}
+
+.portfolio-details .pd-blocks {
+    margin-top: 30px;
+}
+
+/* Capturas mobile */
+.portfolio-details .pd-mobile {
+    margin-top: 40px;
+}
+
+.portfolio-details .pd-mobile h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.portfolio-details .pd-mobile h4 i {
+    color: #0563bb;
+    font-size: 24px;
+}
+
+.portfolio-details .pd-mobile > p {
+    font-size: 15px;
+    color: #6c757d;
+    margin-bottom: 20px;
+}
+
+.portfolio-details .pd-phones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.portfolio-details .pd-phone {
+    margin: 0;
+}
+
+.portfolio-details .pd-phone-frame {
+    border: 8px solid #1f2937;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+}
+
+.portfolio-details .pd-phone-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 366 / 796;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.portfolio-details .pd-phone figcaption {
+    font-size: 14px;
+    color: #6c757d;
+    text-align: center;
+    padding-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .portfolio-details .pd-phones {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 62%;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 12px;
+    }
+
+    .portfolio-details .pd-phone {
+        scroll-snap-align: center;
+    }
+}
+
+.portfolio-details .pd-block {
+    height: 100%;
+    background: #f7f9fc;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.portfolio-details .pd-block h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.portfolio-details .pd-block h4 i {
+    color: #0563bb;
+    font-size: 24px;
+}
+
+.portfolio-details .pd-block p {
+    font-size: 15px;
+}
+
+.portfolio-details .pd-block ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 15px;
+}
+
+.portfolio-details .pd-block ul li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.portfolio-details .pd-block ul li+li {
+    margin-top: 10px;
+}
+
+.portfolio-details .pd-block ul li i {
+    color: #0563bb;
+    font-size: 18px;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+
+.portfolio-details .pd-block .pd-note {
+    font-size: 14px;
+    color: #6c757d;
+    margin: 15px 0 0 0;
+}
+
+@media (max-width: 992px) {
+    .portfolio-details .pd-blocks .col-lg-6+.col-lg-6 {
+        margin-top: 20px;
+    }
+}
+
 
 /*--------------------------------------------------------------
 # Footer
