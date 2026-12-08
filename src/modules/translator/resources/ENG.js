@@ -43,7 +43,13 @@ const Resources = [
     { key: 'homefinance_sec_5', value: 'Security headers: enforcing CSP, HSTS, nosniff, Referrer-Policy and Permissions-Policy.' },
     { key: 'homefinance_sec_6', value: 'Excel import using a library with no known CVEs, plus size and row limits.' },
     { key: 'homefinance_sec_7', value: 'Invitation-only sign-up, email confirmation and exact redirect URLs.' },
-    { key: 'homefinance_quality', value: 'Vitest unit tests for the instalment calculation logic.' }
+    { key: 'homefinance_quality', value: 'Vitest unit tests for the instalment calculation logic.' },
+    { key: 'mobile_version', value: 'Mobile version' },
+    { key: 'homefinance_mobile_text', value: 'Responsive interface with bottom navigation, designed to log expenses and review the month from your phone.' },
+    { key: 'homefinance_mcap_panel_1', value: 'Dashboard and alerts' },
+    { key: 'homefinance_mcap_panel_2', value: 'Trend charts' },
+    { key: 'homefinance_mcap_budgets', value: 'Budgets' },
+    { key: 'homefinance_mcap_transactions', value: 'Transactions' }
 ];
 
 export default { languaje: 'ENG', resources: Resources };

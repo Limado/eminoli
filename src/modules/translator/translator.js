@@ -10,6 +10,8 @@ const initializeTranslator = () => {
     const getResourceValue = (key) => resources.resources.find((resource) => resource.key === key)?.value;
     const applyDocumentMetadata = () => {
         document.documentElement.lang = resources.languaje === "ENG" ? "en" : "es";
+        // Las páginas de detalle del portfolio conservan su propio título y descripción.
+        if (document.documentElement.hasAttribute("data-keep-meta")) return;
         document.title = getResourceValue("document_title");
         document.querySelector('meta[name="description"]')?.setAttribute("content", getResourceValue("meta_description"));
         document.querySelector('meta[property="og:title"]')?.setAttribute("content", getResourceValue("document_title"));

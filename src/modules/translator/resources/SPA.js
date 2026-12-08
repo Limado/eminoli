@@ -49,7 +49,13 @@ const Resources = [
     { key: 'homefinance_sec_5', value: 'Headers de seguridad: CSP enforcing, HSTS, nosniff, Referrer-Policy y Permissions-Policy.' },
     { key: 'homefinance_sec_6', value: 'Importación de Excel con librería sin CVEs conocidos y límites de tamaño y filas.' },
     { key: 'homefinance_sec_7', value: 'Alta por invitación, confirmación de email y redirect URLs exactas.' },
-    { key: 'homefinance_quality', value: 'Tests unitarios con Vitest para la lógica de cálculo de cuotas.' }
+    { key: 'homefinance_quality', value: 'Tests unitarios con Vitest para la lógica de cálculo de cuotas.' },
+    { key: 'mobile_version', value: 'Versión mobile' },
+    { key: 'homefinance_mobile_text', value: 'Interfaz responsive con navegación inferior, pensada para cargar gastos y revisar el mes desde el celular.' },
+    { key: 'homefinance_mcap_panel_1', value: 'Panel y alertas' },
+    { key: 'homefinance_mcap_panel_2', value: 'Gráficos de evolución' },
+    { key: 'homefinance_mcap_budgets', value: 'Presupuestos' },
+    { key: 'homefinance_mcap_transactions', value: 'Transacciones' }
 ];
 
 export default { languaje: 'SPA', resources: Resources };
