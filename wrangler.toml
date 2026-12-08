@@ -17,6 +17,14 @@ CONTACT_TO_EMAIL = "eminoli.dev@gmail.com"
 # Remitente: dominio verificado en Resend
 CONTACT_FROM_EMAIL = "Web eminoli <contacto@eminoli.site>"
 
+# Variables para los Preview deployments (ramas que no son main).
+# Wrangler exige este bloque: las vars de [vars] no se heredan a las previews.
+# Son solo direcciones de mail (no recursos), así que usamos las mismas.
+# El RESEND_API_KEY de previews se configura aparte en el dashboard.
+[previews.vars]
+CONTACT_TO_EMAIL = "eminoli.dev@gmail.com"
+CONTACT_FROM_EMAIL = "Web eminoli <contacto@eminoli.site>"
+
 # RESEND_API_KEY es un secreto: NO va acá.
 #   Producción: Dashboard > Workers & Pages > eminoli > Settings > Variables and Secrets (tipo Secret)
 #   Local:      archivo .dev.vars (ignorado por git) con RESEND_API_KEY=re_xxx
